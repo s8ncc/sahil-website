@@ -289,6 +289,8 @@ test("gates Vercel analytics and protects the private owner preferences route", 
 
   assert.match(layout, /<VercelAnalytics\s*\/>/);
   assert.match(analytics, /OWNER_ANALYTICS_OPT_OUT_KEY\s*=\s*"sahil-owner-analytics-opt-out-v1"/);
+  // Checking the host during render breaks hydration on vercel.app only.
+  assert.match(analytics, /useSyncExternalStore\([\s\S]*\(\) => false,/);
   assert.match(ownerPage, /title:\s*"Not found — Sahil Singh"/);
   assert.match(ownerPage, /robots:\s*\{[\s\S]*index:\s*false[\s\S]*follow:\s*false/);
   assert.match(ownerPanel, /28dfe1cc3a47bbcb742af2d3e099972f91d773faa4b7df8e831a23aed44304ff/);

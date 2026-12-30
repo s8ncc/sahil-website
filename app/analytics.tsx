@@ -2,6 +2,7 @@
 
 import { Analytics } from "@vercel/analytics/next";
 import type { BeforeSendEvent } from "@vercel/analytics";
+import { useSyncExternalStore } from "react";
 
 export const OWNER_ANALYTICS_OPT_OUT_KEY = "sahil-owner-analytics-opt-out-v1";
 export const OWNER_ANALYTICS_OPT_OUT_VALUE = "1";
@@ -61,9 +62,16 @@ export function beforeSend(event: BeforeSendEvent): BeforeSendEvent | null {
   return { ...event, url: eventUrl.href };
 }
 
+const subscribeToNothing = () => () => {};
+
 export default function VercelAnalytics() {
-  const isVercelHost =
-    typeof window !== "undefined" && isVercelAppHost(window.location.hostname);
+  // The first browser render has to match the exported HTML, which has no analytics.
+  // Checking window during render made React rebuild the page and drop the saved theme.
+  const isVercelHost = useSyncExternalStore(
+    subscribeToNothing,
+    () => isVercelAppHost(window.location.hostname),
+    () => false,
+  );
 
   if (!isVercelHost) {
     return null;
