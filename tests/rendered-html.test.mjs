@@ -104,7 +104,7 @@ test("server renders the home page", async () => {
     assert.ok(marks.includes(highlight), `not highlighted: ${highlight}`);
   }
   assert.match(html, /mailto:gensahilsingh@gmail\.com[^>]*>gensahilsingh@gmail\.com/);
-  assert.doesNotMatch(html, /tel:\+17244574644|724-457-4644/);
+  assert.doesNotMatch(html, /tel:|\b\d{3}-\d{3}-\d{4}\b/, "phone number on the home page");
 
   for (const href of [
     "/projects",
