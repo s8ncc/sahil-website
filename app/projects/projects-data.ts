@@ -1,61 +1,16 @@
-export const CURRENT_DIRECTION = {
-  research:
-    "Current research direction: biomedical inverse modeling and computational cardiology, especially magnetic-field-based feature extraction for cardiovascular diagnosis.",
-  researchFocus:
-    "Research focus: physics-informed ML, neural operators, inverse reconstruction, uncertainty quantification, computational cardiology.",
-  engineeringFocus:
-    "Engineering focus: ESP32/Raspberry Pi/Arduino systems, drones, sensor networks, soldered prototypes, CAD/Blender visualization.",
-  recognition:
-    "Recognition: GSEF Best in Category both times attended, Fulton County qualifier 3/3 times, Thermo Fisher JIC Top 300, GaSTC state qualification from 6th-8th grade.",
-  presentation:
-    "Presentation: presented CubeSAT power subsystem work at SmallSat 2026 and the NCSS Student Research Conference 2026.",
-} as const;
-
-export const AREAS = [
-  {
-    area: "Biomedical ML",
-    examples:
-      "Magnetoionography, iFNO cardiac inverse feature extraction, BOCF/openCARP simulation, S1–S2 scar-substrate analysis, uncertainty-aware benchmarking",
-  },
-  {
-    area: "Geospatial AI",
-    examples:
-      "SkyScraper satellite-imagery event validation with MIT STAR Lab",
-  },
-  {
-    area: "Environmental sensing",
-    examples:
-      "Distributed hazardous-gas localization with ESP32 nodes and U-Net inverse reconstruction",
-  },
-  {
-    area: "Forecasting and simulation",
-    examples:
-      "RNN epidemic spread simulator with SEIR engine and Monte Carlo dropout",
-  },
-  {
-    area: "Robotics and embedded systems",
-    examples:
-      "Autonomous agriculture drone, CubeSAT power subsystem, IRIS face-recognition attendance, LEGO Mindstorms projects",
-  },
-  {
-    area: "Energy systems",
-    examples:
-      "Passive piezoelectric/triboelectric edge-IoT energy generator; CubeSAT power simulation",
-  },
-] as const;
+import { SITES } from "../data/links";
 
 export type MajorProject = {
-  number: string;
   id: string;
   name: string;
+  shortName: string;
+  blurb: string;
   lead?: string;
-  subtitle: string;
-  tags: readonly string[];
+  links?: readonly { label: string; href: string }[];
   problem: string;
   approach: string;
   contribution: string;
   status: string;
-  statusSummary: string;
   supplementalSections?: readonly {
     label: string;
     items: readonly string[];
@@ -68,41 +23,47 @@ export type MajorProject = {
 
 export const MAJOR_PROJECTS: readonly MajorProject[] = [
   {
-    number: "01",
     id: "magnetoionography",
     name: "Magnetoionography Framework for Cardiac Inverse Feature Extraction",
-    lead: "Proposed field framing derived from magnetocardiography; current flagship ML/research project.",
-    subtitle: "Magnetoionography (MIG) / iFNO Cardiac Inverse Feature Extraction",
-    tags: ["Computational cardiology", "physics-informed ML", "inverse problems"],
+    shortName: "Magnetoionography",
+    blurb: "Reconstructing the heart's electrical activity from its magnetic field.",
+    links: [{ label: "BPC-FNO paper", href: "/read/bpc-fno" }],
+    lead: "My main research project, building on magnetocardiography: measuring the heart through its magnetic field.",
     problem:
       "Current cardiac diagnostic and inverse-mapping methods such as ECGI and MCG can suffer from non-uniqueness, weak localization, and limited feature extraction under complex electrophysiology. The project proposes a MIG-style framework that treats cardiac magnetic signatures as a route to higher-accuracy inverse features for disease diagnosis.",
     approach:
       "The pipeline generates simulated electrophysiology through the Bueno-Cherry-Fenton model using openCARP and CellML, converts electrical activity into magnetic-field structure through a Biot-Savart forward model, and uses the Kiel Cardio Database only as a reference for realistic MCG signal scale and sensor geometry, not as patient-derived training data. The inverse stage is driven by an iFNO / neural-operator model for feature extraction and localization.",
     contribution:
       "The main contribution is an end-to-end research pipeline connecting cardiac electrophysiology, magnetic forward modeling, neural operators, ablations, and uncertainty-aware evaluation. The goal is not only to classify signals, but to reconstruct clinically meaningful inverse features that can be compared against ECGI/MCG-style baselines.",
-    status: "Active research. The pipeline is being expanded toward larger datasets and external mentorship.",
-    statusSummary: "Active research",
+    status:
+      "Active research. The pipeline is being expanded toward larger datasets and external mentorship.",
     technicalStack: [
       {
         label: "Modeling",
-        items: "BOCF electrophysiology, openCARP, CellML, magnetic-field generation, Biot-Savart physics.",
+        items:
+          "BOCF electrophysiology, openCARP, CellML, magnetic-field generation, Biot-Savart physics.",
       },
       {
         label: "Machine learning",
-        items: "iFNO/FNO, CNN/FNO ablations, uncertainty quantification, feature extraction, inverse modeling.",
+        items:
+          "iFNO/FNO, CNN/FNO ablations, uncertainty quantification, feature extraction, inverse modeling.",
       },
       {
         label: "Research outputs",
-        items: "Benchmarking reports, publication-oriented manuscript development.",
+        items: "Benchmarking reports and a paper manuscript.",
       },
     ],
   },
   {
-    number: "02",
     id: "mit-star-lab-skyscraper",
     name: "SkyScraper Satellite-Imagery Event Validation",
-    subtitle: "MIT STAR Lab Human Validation Pipeline",
-    tags: ["MIT STAR Lab", "geospatial AI", "satellite imagery", "human-in-the-loop validation"],
+    shortName: "SkyScraper",
+    blurb:
+      "Checking that events reported in the news are visible in satellite images, with MIT STAR Lab.",
+    links: [
+      { label: "SkyScraper paper", href: SITES.skyscraper },
+      { label: "Dataset", href: "https://source.coop/planet/skyscraper" },
+    ],
     problem:
       "Turning news-reported events into useful remote-sensing datasets requires more than matching a location and date. Each candidate must be checked to determine whether the claimed event is actually visible in the satellite imagery and whether the proposed temporal window is accurate.",
     approach:
@@ -111,11 +72,11 @@ export const MAJOR_PROJECTS: readonly MajorProject[] = [
       "The human-validation stage provides quality control for a large-scale geospatial data pipeline. Careful visibility judgments and date corrections help separate visually supported events from plausible but unsupported matches, creating stronger training and evaluation data for remote-sensing models.",
     status:
       "Active work with the MIT STAR Lab SkyScraper team, focused on satellite-imagery review, annotation consistency, and quality control.",
-    statusSummary: "Active at MIT STAR Lab",
     technicalStack: [
       {
         label: "Validation",
-        items: "Temporal satellite-imagery review, event visibility labels, date-boundary correction, and annotation notes.",
+        items:
+          "Temporal satellite-imagery review, event visibility labels, date-boundary correction, and annotation notes.",
       },
       {
         label: "Tooling",
@@ -123,16 +84,16 @@ export const MAJOR_PROJECTS: readonly MajorProject[] = [
       },
       {
         label: "Research context",
-        items: "Human-in-the-loop verification for news-derived geospatial event sequences and remote-sensing datasets.",
+        items:
+          "Human-in-the-loop verification for news-derived geospatial event sequences and remote-sensing datasets.",
       },
     ],
   },
   {
-    number: "03",
     id: "rit-opencarp-s1s2",
     name: "RIT openCARP S1–S2 Scar-Substrate Study",
-    subtitle: "Cardiac Electrophysiology Simulation and Re-entry Analysis",
-    tags: ["RIT research", "openCARP", "TP06 monodomain", "S1–S2 protocol"],
+    shortName: "Cardiac scar study",
+    blurb: "Simulating how scar tissue changes the path of a heartbeat, with RIT.",
     problem:
       "Scar and remodeled border-zone tissue can create asymmetric conduction pathways that may support re-entry. The study tested where a premature S2 stimulus captures tissue, how activation travels around a scar substrate, and whether the resulting activity becomes sustained.",
     approach:
@@ -141,37 +102,37 @@ export const MAJOR_PROJECTS: readonly MajorProject[] = [
       "The work built a reproducible simulation and analysis pipeline for capture, propagation coverage, scar-ring activation, directional delay, repeated activation, and late activity. The selected case produced a 46 ms directional delay and activated all 24 scar-ring sectors while preserving a strict distinction between transient asymmetric propagation and sustained re-entry.",
     status:
       "Validated study complete. The protocol-specific capture boundary was 368–369 ms; the selected case was a credible transient unidirectional-block candidate, but it did not sustain re-entry or VT.",
-    statusSummary: "Validated study",
     technicalStack: [
       {
         label: "Simulation",
-        items: "openCARP, ten Tusscher–Panfilov 2006, monodomain tissue, scar and border-zone remodeling.",
+        items:
+          "openCARP, ten Tusscher–Panfilov 2006, monodomain tissue, scar and border-zone remodeling.",
       },
       {
         label: "Analysis",
-        items: "Coupling-interval sweeps, activation mapping, scar-ring sector timing, repeat-activation and late-activity tests.",
+        items:
+          "Coupling-interval sweeps, activation mapping, scar-ring sector timing, repeat-activation and late-activity tests.",
       },
       {
         label: "Outputs",
-        items: "Validated parameter file, reproducible Docker workflow, quantitative summaries, and supervisor-ready figures.",
+        items:
+          "Validated parameter file, reproducible Docker workflow, quantitative summaries, and figures.",
       },
     ],
   },
   {
-    number: "04",
     id: "gas-localization",
     name: "Distributed Gas-Leak Source Localization System",
-    subtitle: "IoT Sensor Graph for Unsafe Gas Localization",
-    tags: ["ESP32 sensor network", "Raspberry Pi 5 cluster", "lightweight U-Net inverse reconstruction"],
+    shortName: "Gas leak localization",
+    blurb: "A network of low-cost sensors that estimates where a leak is coming from.",
     problem:
       "Unsafe gases and particulate concentrations can be invisible and odorless, making manual source identification unreliable in maker labs, garages, workshops, and small manufacturing lines.",
     approach:
       "The system uses a graph of distributed sensor nodes, each powered by a central ESP32-style microcontroller architecture and equipped with sensors such as PM2.5 and CO2. Sensor readings are fused on a central cluster of two Raspberry Pi 5 units. A lightweight U-Net performs partial, feature-focused inverse reconstruction to estimate high-concentration regions and likely source zones.",
     contribution:
-      "The key novelty is modular expansion: more sensing nodes can be added to increase coverage without changing the core reconstruction concept. This makes the system more practical for real environments than a single-point detector, because the model learns spatial structure rather than just thresholding one sensor.",
+      "The system is modular: more sensing nodes can be added to increase coverage without changing the core reconstruction concept. This makes the system more practical for real environments than a single-point detector, because the model learns spatial structure rather than just thresholding one sensor.",
     status:
-      "Prototype/project concept completed as one of the major ML systems in the portfolio; suitable for further testing in controlled lab or workshop environments.",
-    statusSummary: "Prototype / concept complete",
+      "Prototype concept complete, and ready for further testing in a controlled lab or workshop.",
     supplementalSections: [
       {
         label: "Potential applications",
@@ -184,70 +145,76 @@ export const MAJOR_PROJECTS: readonly MajorProject[] = [
     ],
   },
   {
-    number: "05",
     id: "epidemic-simulator",
     name: "Epidemic Forecasting Simulator - MIT Blueprint Hackathon",
-    subtitle: "RNN + SEIR Disease-Spread Simulator",
-    tags: ["Hackathon project", "forecasting", "uncertainty-aware simulation"],
+    shortName: "Epidemic simulator",
+    blurb:
+      "Forecasting disease spread from 7,300 past outbreak records, for the MIT Blueprint hackathon.",
+    links: [{ label: "Project page", href: SITES.cascade }],
     problem:
       "Public-health forecasting requires both predictive models and uncertainty estimates. A raw prediction is less useful if it cannot communicate confidence or scenario variability.",
     approach:
       "The project used an RNN to forecast disease spread from 7,300 past outbreak records, including COVID-19, dengue, malaria, measles, and related outbreaks. It incorporated a SEIR simulation engine to represent disease-state transitions and Monte Carlo dropout/simulation for confidence-aware outputs.",
     contribution:
       "The project combined data-driven forecasting with epidemiological structure, giving the system a more interpretable simulation layer than a simple black-box predictor.",
-    status: "Completed for MIT Blueprint hackathon; serves as an example of applied ML under time constraints.",
-    statusSummary: "Completed",
+    status:
+      "Completed at the MIT Blueprint hackathon.",
   },
   {
-    number: "06",
     id: "passive-energy-generator",
     name: "Passive Energy Generator for Edge IoT Devices",
-    subtitle: "Optimized Passive Energy Harvester",
-    tags: ["Piezoelectricity", "triboelectricity", "sound/vibration/EMF capture"],
+    shortName: "Energy harvester",
+    blurb: "Powering small devices from vibration and sound. Best in Category at GSEF.",
+    links: [
+      {
+        label: "Slides",
+        href: "https://view.genially.com/67c10c9a987e743fe72eb508/presentation-gsef-2025-energy-harvester",
+      },
+    ],
     problem:
       "Small IoT systems often need long-duration, low-maintenance power. Environmental energy sources such as vibration, sound, electrostatic changes, and electromagnetic frequency are usually wasted at small scales.",
     approach:
-      "The project explored piezoelectric and triboelectric conversion, pressure-plate geometries, vibration mechanisms, and multi-source energy capture. It was designed as an edge-IoT power concept rather than a high-power generator.",
+      "The project explored piezoelectric and triboelectric conversion, pressure-plate geometries, vibration mechanisms, and multi-source energy capture. It was designed to power small edge-IoT devices, not as a high-power generator.",
     contribution:
       "The novel contributions included a custom pressure-plate design and vibration mechanism intended to improve mechanical coupling into the energy-harvesting elements.",
-    status: "Recognized at GSEF with Best in Category and a creative problem-solving special award.",
-    statusSummary: "Recognized",
+    status:
+      "Recognized at GSEF with Best in Category and a creative problem-solving special award.",
   },
   {
-    number: "07",
     id: "agriculture-drone",
     name: "Autonomous Agriculture Drone",
-    subtitle: "3.5-Inch Autonomous Seed-Planting Drone",
-    tags: ["Drone build", "Arduino payload", "ArduPilot autonomy", "soil-informed planting"],
+    shortName: "Agriculture drone",
+    blurb: "A hand-built drone that drops seeds only where they are likely to grow.",
     problem:
       "Many agriculture drones disperse seeds broadly without directly evaluating local soil conditions. This wastes seeds and reduces planting precision.",
     approach:
       "The drone was built from individual parts and used a standard flight controller for the aircraft, with an Arduino-based payload system for seed deployment. The concept used soil/environmental measurements such as humidity, temperature, and soil-related indicators to estimate whether seed clusters should be dropped.",
     contribution:
       "The main contribution was coupling autonomous flight with local decision-making: seed clusters were dropped only when the estimated growth probability exceeded a threshold.",
-    status: "Won 2nd place at the school CPS Expo; project continued as an efficiency-improvement effort.",
-    statusSummary: "2nd place",
+    status:
+      "Won 2nd place at the school CPS Expo. Work continued afterward on improving its efficiency.",
   },
   {
-    number: "08",
     id: "cubesat-power",
     name: "CubeSAT Power Subsystem",
-    subtitle: "School CubeSAT Power Subsystem Team",
-    tags: ["Leadership", "power simulation", "research presentation"],
+    shortName: "CubeSat power",
+    blurb: "Modeling the power budget for my school's satellite. Presented at SmallSat 2026.",
+    links: [{ label: "SmallSat paper", href: SITES.smallSatPaper }],
     problem:
       "CubeSAT power budgets require careful modeling of generation, storage, duty cycles, and subsystem load. Even small errors can cause mission-level instability.",
     approach:
-      "As one of the heads of the school CubeSAT power subsystem team, the work focuses on power simulation, analysis, and a research paper that was presented at SmallSat 2026 and NCSS Student Research Conference 2026.",
+      "I co-lead the power subsystem team for my school's CubeSat. The work covers power simulation, analysis, and a research paper.",
     contribution:
-      "The contribution is leadership plus technical simulation: translating engineering requirements into a model that can guide subsystem decisions.",
-    status: "Active. Preparing paper and presentation.",
-    statusSummary: "Active",
+      "The simulation translates engineering requirements into a model that can guide subsystem decisions.",
+    status:
+      "Active. Presented at SmallSat 2026, the NCSS Student Research Conference 2026 and the FreeFlyer Educational Webinar 2026.",
   },
 ] as const;
 
 export const ADDITIONAL_PROJECTS = [
   {
     name: "IRIS AI Face Recognition Attendance System",
+    href: "https://view.genially.com/65a5aa05b1978a00148b8fa1/presentation-2024-gastc-robotic-project-by-sahil-singh-iris",
     body: "Raspberry Pi-based attendance project using face-recognition models and spreadsheet logging.",
   },
   {
@@ -273,6 +240,10 @@ export const ADDITIONAL_PROJECTS = [
 ] as const;
 
 export const RECOGNITION_GROUPS = [
+  {
+    label: "Competitive programming",
+    text: "Cambridge Battlecode — 2nd worldwide out of 1,300+ teams (3,800+ participants) at the Grand Finals.",
+  },
   {
     label: "Science fair",
     text: "Fulton County Science and Engineering Fair qualifier 3/3 times; Best in Category and GSEF qualifier 2x; GSEF Best in Category both appearances with multiple scholarship/special awards.",
@@ -340,9 +311,4 @@ export const RESOURCES = [
   },
 ] as const;
 
-export const RESOURCE_INTRO = {
-  scope: "These links and projects are from middle school.",
-  photos: "Below is a Google Drive Folder with some selected photographs of my previous projects.",
-  presentations:
-    "Here are the links to my presentations for some of my projects (images and diagrams also included in them):",
-} as const;
+export const RESOURCE_INTRO = "Photos and slides from projects I made in middle school.";

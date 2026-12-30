@@ -1,262 +1,321 @@
 import Link from "next/link";
-
-export const LINK_TARGETS = {
-  resume: "/sahil-singh-resume.pdf",
-  linkedin: "https://www.linkedin.com/in/sahil-singh-17a641239",
-} as const;
-
-const TEXT_ARROWS = {
-  down: "\u2193\uFE0E",
-  external: "\u2197\uFE0E",
-  right: "\u2192\uFE0E",
-} as const;
-
-const workLinks = [
-  {
-    title: "Résumé",
-    href: LINK_TARGETS.resume,
-    label: "Open résumé",
-  },
-  {
-    title: "LinkedIn",
-    href: LINK_TARGETS.linkedin,
-    label: "Find me there",
-  },
-] as const;
-
-type Affiliation = {
-  name: string;
-  shortName: string;
-  src?: string;
-  wordmark?: string;
-  alt: string;
-};
-
-const affiliations: Affiliation[] = [
-  {
-    name: "MIT Space Telecommunications, Astronomy and Radiation Laboratory",
-    shortName: "MIT STAR Lab",
-    src: "/assets/mit-logo.png",
-    alt: "MIT",
-  },
-  {
-    name: "Rochester Institute of Technology",
-    shortName: "RIT",
-    wordmark: "RIT",
-    alt: "Rochester Institute of Technology",
-  },
-  {
-    name: "Algoverse AI Research",
-    shortName: "Algoverse",
-    src: "/assets/algoverse.webp",
-    alt: "Algoverse AI Research",
-  },
-  {
-    name: "PTMC",
-    shortName: "PTMC",
-    src: "/assets/ptmc-badge.png",
-    alt: "PTMC",
-  },
-  {
-    name: "KORUCUSAT-2 · Fulton Science Academy",
-    shortName: "KORUCUSAT-2",
-    src: "/assets/korucusat-2.png",
-    alt: "KORUCUSAT-2, Fulton Science Academy",
-  },
-  {
-    name: "Fulton Science Academy",
-    shortName: "Fulton Science Academy",
-    src: "/assets/fulton-science-academy.png",
-    alt: "Fulton Science Academy",
-  },
-];
-
-function AffiliationSet({ duplicate = false }: { duplicate?: boolean }) {
-  return (
-    <div
-      className={duplicate ? "logo-set logo-set-clone" : "logo-set"}
-      role="list"
-      aria-hidden={duplicate ? true : undefined}
-    >
-      {affiliations.map((affiliation) => (
-        <div className="logo-card" role="listitem" key={`${duplicate ? "clone-" : ""}${affiliation.name}`}>
-          {affiliation.src ? (
-            <img
-              className={`affiliation-logo logo-${affiliation.shortName.toLowerCase().replaceAll(" ", "-")}`}
-              src={affiliation.src}
-              alt={duplicate ? "" : affiliation.alt}
-              loading="lazy"
-            />
-          ) : (
-            <span className="affiliation-wordmark rit-wordmark" aria-label={duplicate ? undefined : affiliation.alt}>
-              {affiliation.wordmark}
-            </span>
-          )}
-          <span className="logo-name">{affiliation.shortName}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
+import Fold from "./components/fold";
+import Footer from "./components/footer";
+import SiteNav from "./components/site-nav";
+import { ExternalLink, linkTexts, SITES } from "./data/links";
+import { CONTACT_EMAIL, LINK_TARGETS, PAPERS, RESEARCH } from "./data/portfolio";
+import { documentViewerPath } from "./read/documents";
 
 export default function Home() {
   return (
-    <main className="site-shell">
-      <a className="skip-link" href="#main-content">
-        Skip to content
-      </a>
-
-      <header className="site-nav" aria-label="Primary navigation">
-        <Link className="brand" href="/" aria-label="Sahil home">
-          <span className="brand-mark" aria-hidden="true">
-            S
-          </span>
-          <span>Sahil</span>
-        </Link>
-      </header>
-
-      <div id="top" />
-      <section id="main-content" className="hero" aria-labelledby="hero-title">
-        <div className="hero-copy">
-          <h1 id="hero-title" className="reveal reveal-delay-1">
-            hey, I&apos;m Sahil
-          </h1>
-          <div className="contact-row reveal reveal-delay-2" aria-label="Contact details">
-            <a href="mailto:gensahilsingh@gmail.com">gensahilsingh@gmail.com</a>
+    <>
+      <SiteNav active="home" />
+      <main className="page">
+        <header className="hero">
+          <h1>Sahil Singh</h1>
+          <p className="hero-role">
+            Student researcher in machine learning, computational cardiology and robotics
+          </p>
+          <div className="hero-links">
+            <a className="button" href={LINK_TARGETS.resume} target="_blank" rel="noreferrer">
+              Résumé
+            </a>
+            <a href={`mailto:${CONTACT_EMAIL}`}>Email</a>
+            <a href={LINK_TARGETS.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn
+            </a>
+            <a href={LINK_TARGETS.github} target="_blank" rel="noreferrer">
+              GitHub
+            </a>
           </div>
-          <div className="quick-links reveal reveal-delay-2" aria-label="Portfolio links">
-            <a className="mini-pill about-cta" href="/about">
-              Read about me in detail <span className="text-arrow" aria-hidden="true">{TEXT_ARROWS.right}</span>
-            </a>
-            <a className="mini-pill projects-cta" href="/projects">
-              Project portfolio <span className="text-arrow" aria-hidden="true">{TEXT_ARROWS.right}</span>
-            </a>
-            <span className="about-cta-break" aria-hidden="true" />
-            <a className="mini-pill" href="#papers">
-              Papers <span className="text-arrow" aria-hidden="true">{TEXT_ARROWS.down}</span>
-            </a>
-            <a className="mini-pill" href={LINK_TARGETS.resume} target="_blank" rel="noreferrer">
-              Résumé <span className="text-arrow" aria-hidden="true">{TEXT_ARROWS.external}</span>
-            </a>
-            <a className="mini-pill" href={LINK_TARGETS.linkedin} target="_blank" rel="noreferrer">
-              LinkedIn <span className="text-arrow" aria-hidden="true">{TEXT_ARROWS.external}</span>
-            </a>
-            <span className="github-break" aria-hidden="true" />
-            <div className="github-menu">
-              <button type="button" className="mini-pill github-trigger" aria-haspopup="menu" aria-label="Open GitHub profiles">
-                <img src="/assets/github-mark.svg" alt="" aria-hidden="true" />
-                <span className="github-label">GitHub</span>
-                <span className="github-arrow text-arrow" aria-hidden="true">{TEXT_ARROWS.right}</span>
-              </button>
-              <div className="github-popover" role="menu" aria-label="GitHub profiles">
-                <a role="menuitem" href="https://github.com/sahilsinghthefirst" target="_blank" rel="noreferrer">
-                  sahilsinghthefirst <span className="text-arrow" aria-hidden="true">{TEXT_ARROWS.external}</span>
-                </a>
-                <a role="menuitem" href="https://github.com/gensahilsingh" target="_blank" rel="noreferrer">
-                  gensahilsingh <span className="text-arrow" aria-hidden="true">{TEXT_ARROWS.external}</span>
-                </a>
+        </header>
+
+        <div className="summary">
+          <p>
+            I&rsquo;m a high school sophomore at{" "}
+            <ExternalLink href={SITES.fsa}>Fulton Science Academy</ExternalLink>, and I take math
+            and computer science at{" "}
+            <mark>
+              <ExternalLink href={SITES.gatech}>Georgia Tech</ExternalLink>
+            </mark>{" "}
+            through dual enrollment. I do research with{" "}
+            <mark>
+              <ExternalLink href={SITES.starLab}>MIT STAR Lab</ExternalLink>
+            </mark>{" "}
+            and{" "}
+            <mark>
+              <ExternalLink href={SITES.rit}>RIT</ExternalLink>
+            </mark>
+            , and I&rsquo;m <mark>first author on three papers</mark> at NeurIPS 2026 workshops. My
+            team placed <mark>2nd worldwide</mark> at{" "}
+            <ExternalLink href={SITES.battlecode}>Cambridge Battlecode</ExternalLink>, out of 1,300+
+            teams and 3,800+ participants. I&rsquo;m also{" "}
+            <mark>
+              CTO of <ExternalLink href={SITES.cly}>Cly Robotics</ExternalLink>
+            </mark>
+            , a startup building a desktop robot arm.
+          </p>
+          <p>
+            Most of my work is machine learning for things you can&rsquo;t observe directly, like
+            what a heart is doing from its magnetic field, or where an object went after it moved
+            out of sight.
+          </p>
+        </div>
+
+        <div className="folds">
+          <Fold
+            id="research"
+            title="Research experience"
+            hint="MIT STAR Lab and Rochester Institute of Technology"
+          >
+            {RESEARCH.map((item) => (
+              <div className="entry" key={item.place}>
+                <h3>
+                  <ExternalLink href={item.url}>{item.place}</ExternalLink>
+                </h3>
+                <p className="entry-date">{item.dates}</p>
+                <p className="entry-role">{item.role}</p>
+                <p>{linkTexts([item.text])}</p>
               </div>
+            ))}
+          </Fold>
+
+          <Fold
+            id="publications"
+            title="Publications"
+            hint="First author on three NeurIPS 2026 workshop papers and a SmallSat 2026 paper"
+          >
+            {PAPERS.map((paper) => (
+              <div className="entry" key={paper.slug}>
+                <h3>
+                  <ExternalLink href={documentViewerPath(paper.slug)}>{paper.title}</ExternalLink>
+                </h3>
+                <p className="entry-role">
+                  First author, NeurIPS 2026{" "}
+                  <ExternalLink href={paper.venue.url}>{paper.venue.name}</ExternalLink>
+                  {paper.alsoAccepted ? (
+                    <>
+                      . Also accepted to{" "}
+                      <ExternalLink href={paper.alsoAccepted.url}>
+                        {paper.alsoAccepted.name}
+                      </ExternalLink>
+                    </>
+                  ) : null}
+                </p>
+                <p>{paper.finding}</p>
+                <p className="entry-stats">
+                  {paper.stats.map((stat) => (
+                    <span key={stat.label}>
+                      <strong>{stat.value}</strong> {stat.label}
+                    </span>
+                  ))}
+                </p>
+                <p className="entry-links">
+                  <a
+                    href={documentViewerPath(paper.slug)}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${paper.shortName} paper`}
+                  >
+                    Paper
+                  </a>
+                  <a
+                    href={paper.codeUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${paper.shortName} code`}
+                  >
+                    Code
+                  </a>
+                  {paper.official ? (
+                    <ExternalLink href={paper.official.url}>{paper.official.label}</ExternalLink>
+                  ) : null}
+                </p>
+              </div>
+            ))}
+            <div className="entry">
+              <h3>
+                <ExternalLink href={SITES.smallSatPaper}>
+                  Power Simulation Framework for KORUCUSAT-2 Using FreeFlyer
+                </ExternalLink>
+              </h3>
+              <p className="entry-role">
+                First author,{" "}
+                <ExternalLink href="https://digitalcommons.usu.edu/smallsat/2026/">
+                  Small Satellite Conference 2026
+                </ExternalLink>{" "}
+                (poster session)
+              </p>
+              <p>
+                Simulates a CubeSat&rsquo;s orbit, sunlight, subsystem loads and battery charge to
+                test its power budget before launch.
+              </p>
+              <p className="entry-stats">
+                {/* 91 on 2026-12-30. */}
+                <span>
+                  <strong>90+</strong> downloads since August 2026
+                </span>
+              </p>
+              <p className="entry-links">
+                <a
+                  href={SITES.smallSatPaper}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="KORUCUSAT-2 power simulation paper"
+                >
+                  Paper
+                </a>
+              </p>
             </div>
-          </div>
-        </div>
-      </section>
+          </Fold>
 
-      <section id="affiliations" className="affiliations section-rule" aria-label="Affiliations">
-        <div className="logo-strip" aria-label="Affiliations">
-          <div className="logo-track">
-            <AffiliationSet />
-            <AffiliationSet duplicate />
-          </div>
-        </div>
-      </section>
-
-      <section id="work" className="work section-rule" aria-label="Work">
-        <div className="work-grid">
-          <article id="papers" className="work-card papers-card">
-            <h2>Papers</h2>
-            <div className="paper-list">
-              <details className="paper-disclosure">
-                <summary>
-                  <span className="paper-name">GEML</span>
-                  <span className="paper-status">Accepted to NeurIPS VeriCodeGen</span>
-                  <span className="summary-icon" aria-hidden="true">+</span>
-                </summary>
-                <div className="paper-panel">
-                  <a href="/papers/geml-paper.pdf" target="_blank" rel="noreferrer">
-                    Paper <span className="text-arrow" aria-hidden="true">{TEXT_ARROWS.external}</span>
-                  </a>
-                  <a href="https://github.com/saidlaboratory/GEML" target="_blank" rel="noreferrer">
-                    GitHub repository <span className="text-arrow" aria-hidden="true">{TEXT_ARROWS.external}</span>
-                  </a>
-                </div>
-              </details>
-              <details className="paper-disclosure">
-                <summary>
-                  <span className="paper-name">BPC-FNO</span>
-                  <span className="paper-status">Paper</span>
-                  <span className="summary-icon" aria-hidden="true">+</span>
-                </summary>
-                <div className="paper-panel">
-                  <a href="/papers/bpc-fno-paper.pdf" target="_blank" rel="noreferrer">
-                    Paper <span className="text-arrow" aria-hidden="true">{TEXT_ARROWS.external}</span>
-                  </a>
-                </div>
-              </details>
-              <details className="paper-disclosure">
-                <summary>
-                  <span className="paper-name">MineOcclude</span>
-                  <span className="paper-status">Accepted to NeurIPS PhysWorldAI and ESR</span>
-                  <span className="summary-icon" aria-hidden="true">+</span>
-                </summary>
-                <div className="paper-panel">
-                  <a href="/papers/mineocclude-paper.pdf" target="_blank" rel="noreferrer">
-                    Paper <span className="text-arrow" aria-hidden="true">{TEXT_ARROWS.external}</span>
-                  </a>
-                  <a href="https://github.com/atharv-santosh/MineOcclude" target="_blank" rel="noreferrer">
-                    GitHub repository <span className="text-arrow" aria-hidden="true">{TEXT_ARROWS.external}</span>
-                  </a>
-                </div>
-              </details>
-              <details className="paper-disclosure">
-                <summary>
-                  <span className="paper-name">MIG-PINO</span>
-                  <span className="paper-status">Accepted to NeurIPS PhysWorldAI</span>
-                  <span className="summary-icon" aria-hidden="true">+</span>
-                </summary>
-                <div className="paper-panel">
-                  <a href="/papers/mig-pino-paper.pdf" target="_blank" rel="noreferrer">
-                    Paper <span className="text-arrow" aria-hidden="true">{TEXT_ARROWS.external}</span>
-                  </a>
-                  <a href="https://anonymous.4open.science/r/cardiac-field-localization-benchmark-E810" target="_blank" rel="noreferrer">
-                    Code repository <span className="text-arrow" aria-hidden="true">{TEXT_ARROWS.external}</span>
-                  </a>
-                </div>
-              </details>
+          <Fold
+            id="startup"
+            title="Startup"
+            hint="CTO of Cly Robotics, backed by 1517 Medici, Bagel Fund and Starseed Fund"
+          >
+            <div className="entry">
+              <h3>
+                <ExternalLink href={SITES.cly}>Cly Robotics</ExternalLink>
+              </h3>
+              <p className="entry-role">CTO</p>
+              <p>
+                Building <ExternalLink href="https://www.cly.one/cubit">Cubit</ExternalLink>, a
+                desktop robot arm that follows plain-language directions for small physical tasks.
+                It&rsquo;s in development, with a target price under $1,000.
+              </p>
+              <p>
+                Backed by{" "}
+                <ExternalLink href="https://www.1517fund.com/grants">1517 Medici</ExternalLink>,{" "}
+                <ExternalLink href="https://bagel.fund/">Bagel Fund</ExternalLink> and{" "}
+                <ExternalLink href="https://www.starseedgrant.com/">Starseed Fund</ExternalLink>,
+                with $10,000 in AWS credits from 1517. Accepted into{" "}
+                <ExternalLink href="https://claude.com/programs/startups">
+                  Claude for Startups
+                </ExternalLink>
+                , with Claude credits and seats worth up to an estimated $360,000 in API usage.
+              </p>
             </div>
-          </article>
-          {workLinks.map((item) => (
-            <a
-              className="work-card work-card-link"
-              href={item.href}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`${item.title}: ${item.label}`}
-              key={item.title}
-            >
-              <h2>{item.title}</h2>
-              <span className="card-link">
-                {item.label} <span className="text-arrow" aria-hidden="true">{TEXT_ARROWS.external}</span>
-              </span>
-            </a>
-          ))}
-        </div>
-      </section>
+          </Fold>
 
-      <footer className="site-footer section-rule">
-        <div className="footer-meta">
-          <span>© 2026 Sahil</span>
+          <Fold id="awards" title="Awards" hint="2nd place worldwide at Cambridge Battlecode">
+            <div className="entry">
+              <h3>
+                2nd place worldwide,{" "}
+                <ExternalLink href={SITES.battlecode}>Cambridge Battlecode</ExternalLink>
+              </h3>
+              <p className="entry-date">Nov 2026</p>
+              <p>
+                Programmed an autonomous bot on a team of four and reached the Grand Finals from a
+                field of 1,300+ teams and 3,800+ participants.
+              </p>
+            </div>
+            <div className="entry">
+              <h3>
+                Best in Category,{" "}
+                <ExternalLink href={SITES.gsef}>
+                  Georgia Science &amp; Engineering Fair
+                </ExternalLink>
+              </h3>
+              <p>Won in both appearances.</p>
+            </div>
+            <div className="entry">
+              <h3>
+                Top 300,{" "}
+                <ExternalLink href={SITES.jic}>
+                  Thermo Fisher Scientific Junior Innovators Challenge
+                </ExternalLink>
+              </h3>
+            </div>
+          </Fold>
+
+          <Fold
+            id="engineering"
+            title="Engineering"
+            hint="CubeSat power systems, robotics and open source"
+          >
+            <div className="entry">
+              <h3>
+                <ExternalLink href={SITES.korucusat}>KORUCUSAT-2</ExternalLink>
+              </h3>
+              <p className="entry-role">Power subsystem co-lead</p>
+              <p>
+                Model solar generation, battery storage and subsystem loads for my school&rsquo;s
+                CubeSat. Presented at{" "}
+                <ExternalLink href={SITES.smallSatPaper}>SmallSat 2026</ExternalLink>, the{" "}
+                <ExternalLink href={SITES.ncss}>NCSS Student Research Conference 2026</ExternalLink>{" "}
+                and the{" "}
+                <ExternalLink href={SITES.freeFlyerWebinar}>
+                  FreeFlyer Educational Webinar 2026
+                </ExternalLink>
+                .
+              </p>
+            </div>
+            <div className="entry">
+              <h3>
+                <ExternalLink href={SITES.geneton}>FTC Team Geneton #26507</ExternalLink>
+              </h3>
+              <p className="entry-role">Building and programming</p>
+              <p>
+                Also made{" "}
+                <ExternalLink href="https://github.com/s8ncc/ftc-game">FieldLab</ExternalLink>, a
+                browser game where you build and drive a robot, and{" "}
+                <ExternalLink href="https://github.com/s8ncc/penguin-pathing">
+                  penguin-pathing
+                </ExternalLink>
+                , a fork of{" "}
+                <ExternalLink href="https://pedropathing.com/">Pedro Pathing</ExternalLink>.
+              </p>
+            </div>
+            <div className="entry">
+              <h3>Open source</h3>
+              <p>
+                {/* By commits on GitHub, 2026-12-30: 4 commits, tied 39th to 47th of 342. */}
+                Top 15% contributor to{" "}
+                <a
+                  href="https://github.com/NousResearch/hermes-official-plugins"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Hermes official plugins
+                </a>{" "}
+                by <ExternalLink href="https://nousresearch.com/">Nous Research</ExternalLink>. Also
+                working on{" "}
+                <a href="https://github.com/projnanda/nandatown" target="_blank" rel="noreferrer">
+                  NandaTown
+                </a>{" "}
+                for <ExternalLink href="https://projectnanda.org/">MIT NANDA</ExternalLink>.
+              </p>
+            </div>
+            <p>
+              <Link href="/projects">See all projects</Link>
+            </p>
+          </Fold>
+
+          <Fold
+            id="education"
+            title="Education"
+            hint="Fulton Science Academy and Georgia Tech dual enrollment"
+          >
+            <div className="entry">
+              <h3>
+                <ExternalLink href={SITES.gatech}>Georgia Institute of Technology</ExternalLink>
+              </h3>
+              <p className="entry-date">Aug 2026 – present</p>
+              <p className="entry-role">Dual enrollment</p>
+              <p>MATH 1554, MATH 2551, CS 1301, CS 1331</p>
+            </div>
+            <div className="entry">
+              <h3>
+                <ExternalLink href={SITES.fsa}>Fulton Science Academy</ExternalLink>
+              </h3>
+              <p className="entry-date">Expected May 2029</p>
+              <p className="entry-role">High school sophomore</p>
+            </div>
+          </Fold>
         </div>
-      </footer>
-    </main>
+      </main>
+      <Footer />
+    </>
   );
 }

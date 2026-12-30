@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meet Sahil Singh at NeurIPS Atlanta and explore his workshop papers and Cambridge Battlecode work.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="NeurIPS Atlanta · Sahil Singh">
+  <meta property="og:description" content="Meet Sahil Singh at NeurIPS Atlanta and explore his workshop papers and Cambridge Battlecode work.">
+  <meta property="og:image" content="https://gensahilsingh.vercel.app/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>NeurIPS Atlanta · Sahil Singh</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #ffffff;
+      --ink: #23262d;
+      --muted: #5c616b;
+      --accent: #c84c55;
+      --line: #e3e1df;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.55 system-ui, sans-serif;
+    }
+
+    main {
+      width: min(100%, 34rem);
+      margin-inline: auto;
+      padding: clamp(2.25rem, 9vw, 4.5rem) clamp(1rem, 5vw, 2rem) 3rem;
+    }
+
+    h1, h2, p { margin: 0; }
+
+    h1 {
+      color: var(--ink);
+      font: 400 clamp(2rem, 9.25vw, 3.6rem)/1.03 Georgia, serif;
+      letter-spacing: -0.045em;
+    }
+
+    .name { margin-top: 0.8rem; font-size: 1.25rem; font-weight: 700; }
+    .bio { margin-top: 0.25rem; color: var(--muted); max-width: 34ch; }
+
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .contact a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.75rem;
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--accent);
+      border-radius: 100vmax;
+      color: var(--accent);
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .contact a:first-child { background: var(--accent); color: var(--paper); }
+    :where(a, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    section { margin-top: 2rem; }
+    section h2 { margin-bottom: 0.4rem; color: var(--accent); font-size: 0.9rem; }
+    ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+    li { border-bottom: 1px solid var(--line); }
+
+    summary {
+      display: grid;
+      grid-template-columns: 0.35rem minmax(0, 1fr) 1.75rem;
+      align-items: center;
+      gap: 0.65rem;
+      min-height: 3.75rem;
+      padding: 0.65rem 0;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::before {
+      content: "";
+      align-self: start;
+      margin-top: 0.55rem;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    summary strong, .note { display: block; }
+    summary strong { line-height: 1.3; }
+    .note { margin-top: 0.18rem; color: var(--muted); font-size: 0.875rem; }
+
+    .toggle {
+      position: relative;
+      width: 1.75rem;
+      height: 1.75rem;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--accent);
+    }
+
+    .toggle::before, .toggle::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0.65rem;
+      height: 1px;
+      background: currentColor;
+      transform: translate(-50%, -50%);
+    }
+
+    .toggle::after { transform: translate(-50%, -50%) rotate(90deg); }
+    details[open] .toggle::after { display: none; }
+
+    .detail { padding: 0 2.05rem 0.95rem 1rem; }
+    .detail a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      color: var(--accent);
+      font-weight: 650;
+      text-decoration: underline;
+      text-underline-offset: 0.19em;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>NeurIPS Atlanta</h1>
+      <p class="name">Sahil Singh</p>
+      <p class="bio">High school student dual-enrolled in math and computer science at Georgia Tech.</p>
+      <nav class="contact" aria-label="Quick links">
+        <a href="https://www.linkedin.com/in/gensahilsingh">LinkedIn</a>
+        <a href="https://github.com/s8ncc">GitHub</a>
+        <a href="https://gensahilsingh.vercel.app/sahil-singh-resume.pdf">Résumé (PDF)</a>
+      </nav>
+    </header>
+
+    <section aria-labelledby="work-title">
+      <h2 id="work-title">Competition &amp; workshop papers</h2>
+      <ul role="list">
+        <li>
+          <details>
+            <summary>
+              <span><strong>Cambridge Battlecode</strong><span class="note">2nd worldwide · 1,300+ teams · 3,800+ participants</span></span>
+              <span class="toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="detail">
+              <p>A programming competition where teams write bots that play a strategy game on their own. My four-person team placed second at the Grand Finals.</p>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary>
+              <span><strong>GEML</strong><span class="note">NeurIPS VeriCodeGen</span></span>
+              <span class="toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="detail">
+              <p>Does rewriting equations with a single operator help AI tell when two expressions are equivalent? We found that it grew expression trees and didn’t help models generalize to unfamiliar patterns.</p>
+              <a href="https://gensahilsingh.vercel.app/papers/geml-paper.pdf" aria-label="Read the GEML paper (PDF)">Read paper (PDF)</a>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary>
+              <span><strong>MineOcclude</strong><span class="note">NeurIPS PhysWorldAI &amp; ESR</span></span>
+              <span class="toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="detail">
+              <p>We built a Minecraft benchmark to test what video models use to track an object when it goes behind a wall: what they saw before, or how predictable its motion was.</p>
+              <a href="https://gensahilsingh.vercel.app/papers/mineocclude-paper.pdf" aria-label="Read the MineOcclude paper (PDF)">Read paper (PDF)</a>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary>
+              <span><strong>MIG-PINO</strong><span class="note">NeurIPS PhysWorldAI</span></span>
+              <span class="toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="detail">
+              <p>I compared two neural operators for reconstructing the timing of cardiac electrical activity from simulated magnetic sensors, including what happens when the sensors move farther away.</p>
+              <a href="https://gensahilsingh.vercel.app/papers/mig-pino-paper.pdf" aria-label="Read the MIG-PINO paper (PDF)">Read paper (PDF)</a>
+            </div>
+          </details>
+        </li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

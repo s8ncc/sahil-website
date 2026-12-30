@@ -1,0 +1,84 @@
+<!doctype html>
+<!--
+  Source for public/sahil-singh-resume.pdf. Edit the text here, then from the repo root run:
+
+  chrome --headless --no-pdf-header-footer --print-to-pdf="<full path>\public\sahil-singh-resume.pdf" "<full path>\scripts\resume\resume.html"
+
+  Check that it still fits on one page. If it doesn't, lower the html font-size slightly.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sahil Singh - Résumé</title>
+  <meta name="author" content="Sahil Singh">
+  <style>
+    @font-face { font-family: "EB Garamond R"; font-weight: 700; src: url("fonts/eb-garamond-bold.woff2"); }
+    @font-face { font-family: "Source Sans R"; font-weight: 400; src: url("fonts/source-sans-3-regular.woff2"); }
+    @font-face { font-family: "Source Sans R"; font-weight: 700; src: url("fonts/source-sans-3-bold.woff2"); }
+    @font-face { font-family: "Source Sans R"; font-weight: 400; font-style: italic; src: url("fonts/source-sans-3-italic.woff2"); }
+
+    @page { size: letter; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 10.4pt; }
+    body { width: 8.5in; padding: 26pt 48.24pt 0; font-family: "Source Sans R"; line-height: 1.11; color: #242c38; }
+    a { color: #284b69; text-decoration: none; }
+
+    h1 { font: 700 40pt/1.1 "EB Garamond R"; color: #152238; }
+    .contact { margin-top: 6pt; font-size: 9.5pt; color: #415761; white-space: pre; }
+
+    h2 { margin-top: 8.5pt; padding-bottom: 1.5pt; border-bottom: 0.5pt solid #284b69; font-size: 1.1rem; font-variant-caps: small-caps; color: #284b69; }
+    h3 { display: flex; justify-content: space-between; margin-top: 5.5pt; font-size: 1rem; }
+    h3 i, h3 span span { font-weight: 400; }
+    h2 + ul { margin-top: 5.5pt; }
+    li { list-style: none; margin-top: 1.5pt; }
+  </style>
+</head>
+<body>
+  <h1>Sahil Singh</h1>
+  <p class="contact">Duluth, GA  ·  <a href="mailto:gensahilsingh@gmail.com">gensahilsingh@gmail.com</a>  ·  <a href="https://gensahilsingh.vercel.app/">Portfolio</a>  ·  <a href="https://github.com/s8ncc">GitHub</a>  ·  <a href="https://www.linkedin.com/in/gensahilsingh">LinkedIn</a></p>
+
+  <h2>Honors</h2>
+  <h3><span>2nd Place Worldwide | <a href="https://2026a.battlecode.co.uk/">Cambridge Battlecode Grand Finals</a></span> <i>Nov 2026</i></h3>
+  <p>Qualified from a field of 1,300+ teams and 3,800+ participants. Developed and tested strategies for an autonomous bot on a four-person team. Event sponsors included HRT, Jane Street, Citadel, and Anthropic.</p>
+  <h3>Georgia Science &amp; Engineering Fair and Junior Innovators Challenge</h3>
+  <p>Two-time GSEF Best in Category and Thermo Fisher Scientific Junior Innovators Challenge Top 300.</p>
+
+  <h2>Research Experience</h2>
+  <h3><span>MIT STAR Lab <span>| Research Assistant</span></span> <i>Sept 2026 - present</i></h3>
+  <p>Validate news-reported events against satellite image sequences for SkyScraper, refining visibility windows and documenting ambiguous cases.</p>
+  <h3><span>Rochester Institute of Technology <span>| Research Assistant, Linwei Wang Lab</span></span> <i>July 2026 - present</i></h3>
+  <p>Simulated ventricular conduction around scar tissue in openCARP. Built a reproducible workflow for S1-S2 pacing sweeps and activation mapping to test for conduction block and sustained reentry.</p>
+
+  <h2>Research Papers</h2>
+  <h3><span><a href="https://gensahilsingh.vercel.app/papers/mig-pino-paper.pdf">MIG-PINO</a> — Accepted to NeurIPS PhysWorldAI 2026</span> <i>First author</i></h3>
+  <p>Benchmarked FNO and DeepONet on 500 cardiac simulations. DeepONet reached test R² of 0.968 for activation time and 0.970 for action potential duration.</p>
+  <h3><span><a href="https://gensahilsingh.vercel.app/papers/mineocclude-paper.pdf">MineOcclude</a> — Accepted to NeurIPS PhysWorldAI and ESR 2026</span> <i>First author</i></h3>
+  <p>Built a paired Minecraft benchmark for object tracking under occlusion. MineWorld position RMSE rose from <span style="white-space: nowrap">0.083-0.107</span> blocks in visible conditions to 1.60 blocks under full occlusion.</p>
+  <h3><span><a href="https://gensahilsingh.vercel.app/papers/geml-paper.pdf">GEML</a> — Accepted to NeurIPS VeriCodeGen 2026</span> <i>First author</i></h3>
+  <p>Evaluated graph models on expressions compiled to one operator. Measured 41× median tree expansion and found that baseline models scored near chance on variable swaps.</p>
+  <h3><span><a href="https://digitalcommons.usu.edu/smallsat/2026/all2026/118/">Power Simulation Framework for KORUCUSAT-2 Using FreeFlyer</a> — SmallSat 2026 Poster</span> <i>First author</i></h3>
+  <p>Simulates a CubeSat’s orbit, sunlight, subsystem loads, and battery charge to test its power budget before launch.</p>
+
+  <h2>Engineering &amp; Leadership</h2>
+  <h3><span><a href="https://cly.one/">Cly Robotics</a> | CTO</span></h3>
+  <p>Building Cubit, a desktop robot arm that follows plain-language directions. Backed by 1517 Medici, Bagel Fund, and Starseed Fund, with $10,000 in AWS credits from 1517. Accepted into Claude for Startups.</p>
+  <h3>KORUCUSAT-2 | CubeSat Power Subsystem Co-Lead</h3>
+  <p>Modeled solar generation, battery storage, and subsystem loads. Presented at SmallSat 2026, the NCSS Student Research Conference, and the FreeFlyer Educational Webinar.</p>
+  <h3>CASCADE | MIT Blueprint Hackathon</h3>
+  <p>Built an epidemic forecasting simulator combining a recurrent neural network, an SEIR model, and Monte Carlo uncertainty estimates.</p>
+  <h3>Teaching &amp; Math Leadership</h3>
+  <p>AP Calculus BC teaching assistant, Math Olympiad tutor, and leading officer at Peachtree Math Circle.</p>
+
+  <h2>Education</h2>
+  <h3><span>Georgia Institute of Technology <span>| Dual Enrollment</span></span> <i>Aug 2026 - present</i></h3>
+  <p>Math 1554, Math 2551, CS 1301, CS 1331</p>
+  <h3><span>Fulton Science Academy <span>| High School Sophomore</span></span> <i>Expected May 2029</i></h3>
+
+  <h2>Technical Skills</h2>
+  <ul>
+    <li><b>Programming</b> | Python, C++, Java, Linux</li>
+    <li><b>Machine Learning &amp; Simulation</b> | PyTorch, neural operators, graph neural networks, openCARP</li>
+    <li><b>Embedded Systems</b> | Raspberry Pi, ESP32, Arduino, ArduPilot</li>
+  </ul>
+</body>
+</html>

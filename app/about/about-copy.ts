@@ -1,11 +1,9 @@
-export const CASCADE_URL = "https://plume.hackmit.org/project/lwjjl-xrsqe-ucvue-rsqap";
-
 export const ABOUT_SECTIONS = [
   {
     id: "intro",
     title: "About",
     paragraphs: [
-      "hey, I’m Sahil.",
+      "Hi, I’m Sahil.",
       "I’m currently a 10th grader at Fulton Science Academy, in Alpharetta, Georgia.",
     ],
   },
@@ -33,7 +31,7 @@ export const ABOUT_SECTIONS = [
     id: "symbolic-mathematics",
     title: "Symbolic mathematics & interpretability",
     paragraphs: [
-      "Next, I did a paper on symbolic mathematics, NLP, and mechanistic interpretability and am currently awaiting results for my submission to MathNLP EMNLP 2026. In this paper, we trained a graph neural network on EML trees - a new universal operator defined as eml(x,y) = exp(x) - ln(y) - to see if they can outperform traditional transformers on symbolic mathematics and interpretability through the operator abstraction.",
+      "Next, I was first author on GEML, a paper on symbolic mathematics, NLP, and mechanistic interpretability that was accepted to the VeriCodeGen workshop at NeurIPS 2026. In this paper, we trained a graph neural network on EML trees - a new universal operator defined as eml(x,y) = exp(x) - ln(y) - to see if they can outperform traditional transformers on symbolic mathematics and interpretability through the operator abstraction.",
       "We discovered that since EML trees are inherently binary, their size massively explodes, in comparison to abstract syntax trees (AST trees, the ones used in transformers for mathematics). Due to this, we had to employ various compression techniques, such as directed acyclic graphs (DAGs), learned and frequent-motifs, and macro graphs. Through these techniques, we were able to significantly reduce the size of the EML trees and also made it more computationally efficient for GNN training.",
       "However, even through these compression techniques, it was still not viable to use EML for mathematics. On the mechanistic interpretability side, we were able to successfully trace the path one hundred percent of the time, due to the path and tree-like nature of the trees. This study showed that EML trees are not a good direction to go to for replacing or even augmenting current LLM and transformer-based mathematical methods. This study was a success since we came to a conclusion with strong evidence.",
     ],
@@ -60,7 +58,7 @@ export const ABOUT_SECTIONS = [
     title: "Hackathons",
     paragraphs: [
       "I have attended a fair share of hackathons, most recently MIT Blueprint’s hackathon (very fun!). While we didn’t win a prize, it was a great opportunity and I believed we made a great project.",
-      "We had developed CASCADE, a system to predict epidemic spread using an RNN, over diseases such as COVID-19, ebola, dengue, and measles. We incorporated Monte Carlo dropout to increase prediction robustness. We also used a SEIR simulation engine. More can be read about it here: https://plume.hackmit.org/project/lwjjl-xrsqe-ucvue-rsqap.",
+      "We had developed CASCADE, a system to predict epidemic spread using an RNN, over diseases such as COVID-19, ebola, dengue, and measles. We incorporated Monte Carlo dropout to increase prediction robustness. We also used a SEIR simulation engine.",
     ],
   },
   {
@@ -72,4 +70,4 @@ export const ABOUT_SECTIONS = [
   },
 ] as const;
 
-export const ABOUT_COPY_SHA256 = "81a4e4de46f91548739ff230155a30e0b07e62c3e9f4e3f053154906e4dc8f41";
+export const ABOUT_COPY_SHA256 = "4839e74d69c2243df2bab4e56b5d2a9375005ff0022996ddaae34bcfced90549";

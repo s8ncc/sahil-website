@@ -313,7 +313,7 @@ def build() -> None:
     sy = side_item(pdf, "Phone", "724-457-4644", inner_side_x, sy, inner_side_w, url="tel:+17244574644")
     sy = side_item(pdf, "Portfolio", "gensahilsingh.vercel.app", inner_side_x, sy, inner_side_w, url="https://gensahilsingh.vercel.app")
     sy = side_item(pdf, "LinkedIn", "linkedin.com/in/sahil-singh-17a641239", inner_side_x, sy, inner_side_w, url="https://www.linkedin.com/in/sahil-singh-17a641239")
-    sy = side_item(pdf, "GitHub", "github.com/sahilsinghthefirst", inner_side_x, sy, inner_side_w, url="https://github.com/sahilsinghthefirst")
+    sy = side_item(pdf, "GitHub", "github.com/s8ncc", inner_side_x, sy, inner_side_w, url="https://github.com/s8ncc")
 
     sy -= 3
     sy = side_heading(pdf, "Education", inner_side_x, sy, inner_side_w)

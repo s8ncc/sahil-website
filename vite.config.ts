@@ -1,6 +1,6 @@
 import { sites } from "@openai/sites-vite-plugin";
 import vinext from "vinext";
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import hostingConfig from "./.openai/hosting.json";
 
 const SITE_CREATOR_PLACEHOLDER_DATABASE_ID =
@@ -33,6 +33,37 @@ const localBindingConfig = {
     : [],
 };
 
+/**
+ * vinext 1.0.0-beta.2 lazy-loads its navigation module from next/link. When the
+ * bundler folds that module into the entry chunk its export names are mangled,
+ * and every client-side link fails in production ("te is not a function").
+ * Giving it a chunk of its own keeps the names intact.
+ */
+function keepNavigationChunk(): Plugin {
+  return {
+    name: "keep-navigation-chunk",
+    outputOptions(options) {
+      if (this.environment.name !== "client") return;
+      const splitting = typeof options.codeSplitting === "object" ? options.codeSplitting : {};
+      return {
+        ...options,
+        codeSplitting: {
+          ...splitting,
+          groups: [
+            {
+              name: "navigation",
+              test: /vinext[\\/]dist[\\/]shims[\\/]navigation\.js/,
+              priority: 100,
+              minSize: 0,
+            },
+            ...(splitting.groups ?? []),
+          ],
+        },
+      };
+    },
+  };
+}
+
 export default defineConfig(async () => {
   // Keep Wrangler and Miniflare state project-local. These are non-secret tool
   // settings; application environment belongs in ignored `.env*` files.
@@ -49,6 +80,7 @@ export default defineConfig(async () => {
       : undefined,
     plugins: [
       vinext(),
+      keepNavigationChunk(),
       sites(),
       cloudflare({
         viteEnvironment: { name: "rsc", childEnvironments: ["ssr"] },

@@ -99,7 +99,7 @@ export default function OwnerAnalyticsPanel() {
     <>
       <h1 id="owner-analytics-title">Analytics paused for this browser</h1>
       <p className="owner-analytics-copy">This browser is excluded from portfolio analytics.</p>
-      <button className="mini-pill owner-analytics-reset" type="button" onClick={countThisBrowserAgain}>
+      <button className="owner-analytics-reset" type="button" onClick={countThisBrowserAgain}>
         Count this browser again <span className="text-arrow" aria-hidden="true">→︎</span>
       </button>
     </>

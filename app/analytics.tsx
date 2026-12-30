@@ -30,18 +30,18 @@ function hasOwnerOptOut(): boolean {
 }
 
 export function beforeSend(event: BeforeSendEvent): BeforeSendEvent | null {
-  let eventPath: string | undefined;
+  let eventUrl: URL;
 
   try {
-    eventPath = new URL(
+    eventUrl = new URL(
       event.url,
       typeof window === "undefined" ? "https://sahil-analytics.invalid" : window.location.href,
-    ).pathname;
+    );
   } catch {
-    eventPath = undefined;
+    return null;
   }
 
-  if (eventPath && isOwnerAnalyticsPath(eventPath)) {
+  if (isOwnerAnalyticsPath(eventUrl.pathname)) {
     return null;
   }
 
@@ -49,7 +49,16 @@ export function beforeSend(event: BeforeSendEvent): BeforeSendEvent | null {
     return null;
   }
 
-  return hasOwnerOptOut() ? null : event;
+  const privacyControl = typeof navigator !== "undefined" &&
+    "globalPrivacyControl" in navigator && navigator.globalPrivacyControl === true;
+
+  if (privacyControl || hasOwnerOptOut()) {
+    return null;
+  }
+
+  eventUrl.search = "";
+  eventUrl.hash = "";
+  return { ...event, url: eventUrl.href };
 }
 
 export default function VercelAnalytics() {
